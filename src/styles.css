@@ -125,6 +125,11 @@
   animation: plate-drift 20s ease-in-out infinite;
 }
 
+/* Neutral obsidian contrast scrim for architectural monument hero */
+.artefact-hero-scrim {
+  background: linear-gradient(180deg, rgba(17, 17, 16, 0.72) 0%, rgba(17, 17, 16, 0.30) 40%, rgba(17, 17, 16, 0.93) 100%); /* taste-skill-ignore */
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-gold:hover {
     background-color: var(--accent-hover);

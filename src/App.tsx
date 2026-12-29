@@ -15,10 +15,37 @@ import {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const FILTERS: WorkFilter[] = ['All', 'Residential', 'Hospitality', 'Interiors'];
 
+const HERO_PLATES = [
+  {
+    id: 'evening-rose',
+    label: 'Evening Rose',
+    location: 'AA Rasdhoo · 6-Storey Boutique Hotel',
+    image: '/images/evening-rose.jpg',
+    alt: 'Evening Rose 6-storey illuminated hotel architecture at twilight by Artefact',
+  },
+  {
+    id: 'lot-10986',
+    label: 'Lot 10986',
+    location: 'Hulhumalé Phase 1 · 6-Storey Solar Residence',
+    image: '/images/hulhumale-lot-10986.jpg',
+    alt: 'Hulhumalé Lot 10986 corner residential tower designed by Artefact',
+  },
+  {
+    id: 'narugis-villa',
+    label: 'Narugis Villa',
+    location: 'Maldives · Contemporary Courtyard Residence',
+    image: '/images/narugis-villa.jpg',
+    alt: 'Narugis Villa modern louvred residence designed by Artefact',
+  },
+] as const;
+
 export function App() {
+  const [heroIdx, setHeroIdx] = useState<number>(0);
   const [filter, setFilter] = useState<WorkFilter>('All');
   const [activeProjectId, setActiveProjectId] = useState<string>(ARTEFACT_PROJECTS[0].id);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  const activeHeroPlate = HERO_PLATES[heroIdx] ?? HERO_PLATES[0];
 
   useEffect(() => {
     const onScroll = () => {
@@ -48,129 +75,196 @@ export function App() {
         className="scroll-progress"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
-      {/* Top Studio Header */}
-      <header className="w-full px-5 pt-6 pb-4 md:px-8">
-        <nav
-          aria-label="Primary navigation"
-          className="mx-auto flex max-w-[1400px] items-center justify-between gap-4"
-        >
-          <a
-            href="#top"
-            className="text-[length:var(--step-body)] font-bold uppercase tracking-[0.06em] text-[var(--ink)]"
+
+      {/* MONUMENTAL FULL-BLEED ARCHITECTURAL HERO (100svh Desktop & Mobile) */}
+      <section
+        id="top"
+        aria-label="Artefact architectural studio hero"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--bg)] text-[var(--ink)]"
+      >
+        {HERO_PLATES.map((plate, idx) => (
+          <img
+            key={plate.id}
+            src={plate.image}
+            alt={plate.alt}
+            width={1024}
+            height={576}
+            className="absolute inset-0 h-full w-full scale-[1.2] object-cover object-[68%_78%] transition-opacity duration-700"
+            style={{ opacity: idx === heroIdx ? 1 : 0 }}
+          />
+        ))}
+        <div aria-hidden="true" className="artefact-hero-scrim pointer-events-none absolute inset-0" />
+
+        {/* Overlay Studio Header */}
+        <header className="relative z-30 w-full px-5 pt-5 pb-4 md:px-8">
+          <nav
+            aria-label="Primary navigation"
+            className="mx-auto flex max-w-[1400px] items-center justify-between gap-4"
           >
-            ARTEFACT
-          </a>
-
-          <div className="flex items-center gap-5 sm:gap-7">
-            <a href="#archive" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
-              Archive
-            </a>
             <a
-              href="#services"
-              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-medium text-[var(--ink)]"
+              href="#top"
+              className="whitespace-nowrap text-[length:var(--step-body)] font-bold uppercase tracking-[0.06em] text-[var(--ink)]"
             >
-              Disciplines
+              ARTEFACT
             </a>
-            <a
-              href="#practice"
-              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-medium text-[var(--ink)]"
-            >
-              Practice
-            </a>
-            <a
-              href="#commission"
-              className="btn-gold inline-flex h-10 items-center gap-1.5 bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
-            >
-              <Icons8Icon name="compass" color="111110" size={16} />
-              Start a brief
-            </a>
-          </div>
-        </nav>
-      </header>
 
-      <main id="top">
-        {/* HERO — Contact Sheet Masthead + Live Interactive Plate */}
-        <section
-          id="archive"
-          aria-label="Artefact architectural archive"
-          className="w-full px-5 pt-4 pb-20 md:px-8 md:pb-28"
-        >
-          <div className="mx-auto max-w-[1400px]">
-            {/* Title + 3 Studio Info Blocks */}
-            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <h1 aria-label="Artefact" className="text-[length:var(--step-display)] font-bold tracking-[-0.035em] text-[var(--ink)]">
-                  <DecryptedText
-                    text="Artefact"
-                    animateOn="view"
-                    revealDirection="start"
-                    sequential={true}
-                    speed={35}
-                    className="text-[var(--ink)]"
-                    encryptedClassName="text-[var(--accent)]"
-                  />
-                </h1>
-                <p className="mt-4 max-w-[42ch] text-[length:var(--step-body)] text-[var(--ink)]">
-                  Maldivian architecture, interior design, and 3D visualization studio practising in Malé since 2014.
-                </p>
-              </div>
+            <div className="flex items-center gap-4 sm:gap-7">
+              <a href="#archive" className="nav-link text-[length:var(--step-small)] font-medium text-[var(--ink)]">
+                Archive
+              </a>
+              <a
+                href="#services"
+                className="nav-link hidden sm:inline text-[length:var(--step-small)] font-medium text-[var(--ink)]"
+              >
+                Disciplines
+              </a>
+              <a
+                href="#practice"
+                className="nav-link hidden sm:inline text-[length:var(--step-small)] font-medium text-[var(--ink)]"
+              >
+                Practice
+              </a>
+              <a
+                href="#commission"
+                className="btn-gold inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
+              >
+                <Icons8Icon name="compass" color="111110" size={16} />
+                Start a brief
+              </a>
+            </div>
+          </nav>
+        </header>
 
-              <div className="grid grid-cols-1 gap-4 text-[length:var(--step-small)] sm:grid-cols-3 lg:col-span-7">
-                <div>
-                  <p className="font-semibold text-[var(--ink)]">{ARTEFACT_INFO.principal}</p>
-                  <p className="mt-1 text-[var(--muted)]">{ARTEFACT_INFO.education}</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-[var(--ink)]">Buruzu Magu, Malé</p>
-                  <p className="mt-1 text-[var(--muted)]">{ARTEFACT_INFO.hours}</p>
-                </div>
-                <div className="flex flex-col items-start justify-between gap-2 sm:items-end">
-                  <a
-                    href="#commission"
-                    className="btn-gold inline-flex h-11 items-center gap-2 bg-[var(--accent)] px-5 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
-                  >
-                    <Icons8Icon name="blueprint" color="111110" size={16} />
-                    Commission a project
-                    <ArrowDownRight className="h-4 w-4" />
-                  </a>
-                  <p className="text-[var(--muted)] tabular-nums">{ARTEFACT_INFO.rating}</p>
-                </div>
+        {/* Bottom Architectural Titleblock Composition */}
+        <div className="relative z-20 mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1400px] flex-col justify-end px-5 pt-16 pb-8 md:px-8 md:pb-12">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h1
+                aria-label="Artefact"
+                className="text-[clamp(3.3rem,8vw,7rem)] font-bold leading-[0.88] tracking-[-0.035em] text-[var(--ink)]"
+              >
+                <DecryptedText
+                  text="Artefact"
+                  animateOn="view"
+                  revealDirection="start"
+                  sequential={true}
+                  speed={35}
+                  className="text-[var(--ink)]"
+                  encryptedClassName="text-[var(--accent)]"
+                />
+              </h1>
+              <p className="mt-5 max-w-[44ch] text-[length:var(--step-lead)] leading-[1.35] text-[var(--ink)]">
+                Maldivian architecture, interior design, and 3D visualization studio practising in
+                Malé since 2014.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <a
+                  href="#commission"
+                  className="btn-gold inline-flex h-13 w-full items-center justify-center gap-2 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-bold text-[var(--accent-ink)] sm:w-auto"
+                >
+                  <Icons8Icon name="blueprint" color="111110" size={18} />
+                  Commission a project
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="#archive"
+                  className="inline-flex h-13 w-full items-center justify-center bg-[var(--surface)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-elevated)] sm:w-auto"
+                >
+                  Explore 13 plates
+                </a>
               </div>
             </div>
 
-            {/* Filter Bar for Contact Sheet */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2">
-                {FILTERS.map((cat) => {
-                  const active = filter === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => {
-                        setFilter(cat);
-                        const nextList =
-                          cat === 'All'
-                            ? ARTEFACT_PROJECTS
-                            : ARTEFACT_PROJECTS.filter((p) => p.category === cat);
-                        if (nextList[0]) setActiveProjectId(nextList[0].id);
-                      }}
-                      aria-pressed={active}
-                      className={`cursor-pointer px-4 py-2 text-[length:var(--step-small)] font-semibold ${
-                        active
-                          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                          : 'bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-elevated)]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Right Architectural Titleblock & Live Plate Switcher */}
+            <div className="lg:col-span-5">
+              <div className="bg-[var(--bg)]/88 p-5">
+                <div className="grid grid-cols-2 gap-4 text-[length:var(--step-small)]">
+                  <div>
+                    <p className="font-semibold text-[var(--ink)]">{ARTEFACT_INFO.principal}</p>
+                    <p className="mt-1 text-[var(--muted)]">Principal Architect · Est. 2014</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[var(--ink)]">Buruzu Magu, Malé</p>
+                    <p className="mt-1 text-[var(--muted)] tabular-nums">{ARTEFACT_INFO.rating}</p>
+                  </div>
+                </div>
 
+                <div className="mt-5">
+                  <p className="text-sm font-semibold text-[var(--accent)]">
+                    {activeHeroPlate.location}
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-3 gap-2" role="group" aria-label="Switch featured architecture plate">
+                    {HERO_PLATES.map((plate, idx) => (
+                      <button
+                        key={plate.id}
+                        type="button"
+                        onClick={() => setHeroIdx(idx)}
+                        aria-pressed={idx === heroIdx}
+                        className={`cursor-pointer whitespace-nowrap px-2 py-2 text-center text-sm font-semibold ${
+                          idx === heroIdx
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                            : 'bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-elevated)]'
+                        }`}
+                      >
+                        {plate.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        {/* SECTION 1 — Contact Sheet Architectural Archive */}
+        <section
+          id="archive"
+          aria-labelledby="archive-heading"
+          className="w-full px-5 py-20 md:px-8 md:py-28"
+        >
+          <div className="mx-auto max-w-[1400px]">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2
+                id="archive-heading"
+                className="text-[length:var(--step-head)] font-bold tracking-[-0.028em] text-[var(--ink)]"
+              >
+                Selected works archive
+              </h2>
               <p className="text-[length:var(--step-small)] text-[var(--muted)] tabular-nums">
                 Showing {visibleProjects.length} architectural plates · Click any frame to inspect
               </p>
+            </div>
+
+            {/* Filter Bar for Contact Sheet */}
+            <div className="mt-7 flex flex-wrap items-center gap-2">
+              {FILTERS.map((cat) => {
+                const active = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setFilter(cat);
+                      const nextList =
+                        cat === 'All'
+                          ? ARTEFACT_PROJECTS
+                          : ARTEFACT_PROJECTS.filter((p) => p.category === cat);
+                      if (nextList[0]) setActiveProjectId(nextList[0].id);
+                    }}
+                    aria-pressed={active}
+                    className={`cursor-pointer px-4 py-2 text-[length:var(--step-small)] font-semibold ${
+                      active
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-elevated)]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Active Enlarged Contact-Sheet Plate */}
