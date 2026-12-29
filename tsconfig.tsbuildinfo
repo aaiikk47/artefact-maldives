@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/commissionbriefbuilder.tsx","./src/components/decryptedtext/decryptedtext.tsx","./src/data/artefact.ts"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/commissionbriefbuilder.tsx","./src/components/icons8icon.tsx","./src/components/decryptedtext/decryptedtext.tsx","./src/data/artefact.ts"],"version":"5.8.3"}

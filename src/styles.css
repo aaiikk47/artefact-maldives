@@ -18,7 +18,7 @@
   --step-head: clamp(2rem, 1.45rem + 2.3vw, 3.35rem);
   --step-display: clamp(2.8rem, 2.4rem + 4.4vw, 6.2rem);
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -27,7 +27,11 @@
     color: var(--ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scrollbar-color: var(--accent) var(--surface);
+    scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
 
   body {
@@ -36,7 +40,13 @@
     color: var(--ink);
     font-size: var(--step-body);
     line-height: 1.5;
+    caret-color: var(--accent);
     overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   h1,
@@ -47,7 +57,14 @@
     font-weight: 700;
     letter-spacing: -0.028em;
     line-height: 0.94;
+    text-wrap: balance;
     margin: 0;
+  }
+
+  p,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
   }
 
   img {
@@ -55,9 +72,14 @@
     max-width: 100%;
   }
 
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+  }
+
   button,
   a {
-    transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+    transition: transform 160ms var(--ease-out), background-color 220ms var(--ease-out), color 220ms var(--ease-out), opacity 220ms var(--ease-out);
   }
 
   button:active,
@@ -69,6 +91,18 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
 }
 
 .tabular-nums {
@@ -89,7 +123,6 @@
 
 .plate-drift {
   animation: plate-drift 20s ease-in-out infinite;
-  will-change: transform;
 }
 
 @media (hover: hover) and (pointer: fine) {

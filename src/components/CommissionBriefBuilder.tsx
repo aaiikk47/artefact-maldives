@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Icons8Icon } from './Icons8Icon';
 import { ARTEFACT_INFO } from '../data/artefact';
 
 const TYPOLOGIES = [
@@ -68,7 +69,8 @@ export function CommissionBriefBuilder() {
 
         {/* Typology */}
         <div className="mt-8">
-          <p className="text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+          <p className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+            <Icons8Icon name="building" color="c8a86b" size={16} />
             Project typology
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -96,7 +98,8 @@ export function CommissionBriefBuilder() {
         {/* Location & Scale */}
         <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
-            <p className="text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+            <p className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+              <Icons8Icon name="location" color="c8a86b" size={16} />
               Site location
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2">
@@ -124,8 +127,9 @@ export function CommissionBriefBuilder() {
           <div>
             <label
               htmlFor="scale-select"
-              className="block text-[length:var(--step-small)] font-semibold text-[var(--muted)]"
+              className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]"
             >
+              <Icons8Icon name="ruler" color="c8a86b" size={16} />
               Building scale / storeys
             </label>
             <select
@@ -145,7 +149,8 @@ export function CommissionBriefBuilder() {
 
         {/* Deliverables */}
         <div className="mt-7">
-          <p className="text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+          <p className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+            <Icons8Icon name="blueprint" color="c8a86b" size={16} />
             Required studio scope (select any)
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -207,13 +212,15 @@ export function CommissionBriefBuilder() {
             rel="noreferrer"
             className="btn-gold flex h-14 w-full items-center justify-center gap-2 bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-bold text-[var(--accent-ink)]"
           >
+            <Icons8Icon name="whatsapp" color="111110" size={18} />
             Send brief on WhatsApp
             <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href={mailtoHref}
-            className="flex h-12 w-full items-center justify-center bg-[var(--surface-elevated)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[#31312d]"
+            className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--surface-elevated)] px-5 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[#31312d]"
           >
+            <Icons8Icon name="mail" color="c8a86b" size={16} />
             Email {ARTEFACT_INFO.email}
           </a>
         </div>

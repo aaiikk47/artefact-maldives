@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "win10",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "blueprint": { "id": "24256", "commonName": "blueprint" },
+      "building": { "id": "14356", "commonName": "building" },
+      "compass": { "id": "22946", "commonName": "drafting-compass" },
+      "ruler": { "id": "14301", "commonName": "ruler" },
+      "location": { "id": "15989", "commonName": "marker" },
+      "whatsapp": { "id": "16466", "commonName": "whatsapp" },
+      "mail": { "id": "16072", "commonName": "secured-letter" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}

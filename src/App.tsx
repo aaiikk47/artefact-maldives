@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import DecryptedText from './components/DecryptedText/DecryptedText';
 import { CommissionBriefBuilder } from './components/CommissionBriefBuilder';
+import { Icons8Icon } from './components/Icons8Icon';
 import {
   ARTEFACT_INFO,
   ARTEFACT_PROJECTS,
@@ -11,12 +12,24 @@ import {
   type WorkFilter,
 } from './data/artefact';
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 const FILTERS: WorkFilter[] = ['All', 'Residential', 'Hospitality', 'Interiors'];
 
 export function App() {
   const [filter, setFilter] = useState<WorkFilter>('All');
   const [activeProjectId, setActiveProjectId] = useState<string>(ARTEFACT_PROJECTS[0].id);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const visibleProjects = useMemo(
     () => (filter === 'All' ? ARTEFACT_PROJECTS : ARTEFACT_PROJECTS.filter((p) => p.category === filter)),
@@ -30,6 +43,11 @@ export function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Top Studio Header */}
       <header className="w-full px-5 pt-6 pb-4 md:px-8">
         <nav
@@ -61,8 +79,9 @@ export function App() {
             </a>
             <a
               href="#commission"
-              className="btn-gold inline-flex h-10 items-center bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
+              className="btn-gold inline-flex h-10 items-center gap-1.5 bg-[var(--accent)] px-4 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
             >
+              <Icons8Icon name="compass" color="111110" size={16} />
               Start a brief
             </a>
           </div>
@@ -80,7 +99,7 @@ export function App() {
             {/* Title + 3 Studio Info Blocks */}
             <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <h1 className="text-[length:var(--step-display)] font-bold tracking-[-0.035em] text-[var(--ink)]">
+                <h1 aria-label="Artefact" className="text-[length:var(--step-display)] font-bold tracking-[-0.035em] text-[var(--ink)]">
                   <DecryptedText
                     text="Artefact"
                     animateOn="view"
@@ -110,6 +129,7 @@ export function App() {
                     href="#commission"
                     className="btn-gold inline-flex h-11 items-center gap-2 bg-[var(--accent)] px-5 text-[length:var(--step-small)] font-bold text-[var(--accent-ink)]"
                   >
+                    <Icons8Icon name="blueprint" color="111110" size={16} />
                     Commission a project
                     <ArrowDownRight className="h-4 w-4" />
                   </a>
@@ -214,7 +234,7 @@ export function App() {
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <span className="mt-2 block truncate text-[length:var(--step-small)] font-semibold">
+                    <span className="mt-2 block line-clamp-2 leading-snug text-[length:var(--step-small)] font-semibold">
                       {project.title}
                     </span>
                   </button>
@@ -235,9 +255,9 @@ export function App() {
               <div className="lg:col-span-4">
                 <motion.h2
                   id="services-heading"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0.92, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, ease: EASE }}
                   className="text-[length:var(--step-head)] font-bold tracking-[-0.028em] text-[var(--ink)]"
                 >
@@ -252,9 +272,9 @@ export function App() {
                 {STUDIO_DISCIPLINES.map((discipline, idx) => (
                   <motion.div
                     key={discipline}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0.92, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.4, delay: idx * 0.03, ease: EASE }}
                     className="bg-[var(--bg)] px-5 py-4 text-[length:var(--step-body)] font-medium text-[var(--ink)]"
                   >
@@ -300,10 +320,10 @@ export function App() {
 
             <div className="overflow-hidden bg-[var(--surface)] lg:col-span-6">
               <img
-                src="/images/isometric-architectural-study-04ae11.jpg"
-                alt="Exploded multi-floor isometric architectural layout study designed by Artefact"
-                width={1600}
-                height={1132}
+                src="/images/vilares-villa.jpg"
+                alt="Vilares Villa axonometric architectural concept study by Architect Ahmed Ameel at Artefact"
+                width={1024}
+                height={724}
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -385,14 +405,16 @@ export function App() {
                   href={`https://wa.me/${ARTEFACT_INFO.whatsappDigits}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-gold inline-flex h-13 items-center bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-bold text-[var(--accent-ink)] tabular-nums"
+                  className="btn-gold inline-flex h-13 items-center gap-2 bg-[var(--accent)] px-6 text-[length:var(--step-body)] font-bold text-[var(--accent-ink)] tabular-nums"
                 >
+                  <Icons8Icon name="whatsapp" color="111110" size={18} />
                   WhatsApp {ARTEFACT_INFO.phone}
                 </a>
                 <a
                   href={`mailto:${ARTEFACT_INFO.email}`}
-                  className="inline-flex h-13 items-center bg-[var(--bg)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-elevated)]"
+                  className="inline-flex h-13 items-center gap-2 bg-[var(--bg)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-elevated)]"
                 >
+                  <Icons8Icon name="mail" color="c8a86b" size={16} />
                   {ARTEFACT_INFO.email}
                 </a>
               </div>
@@ -400,8 +422,8 @@ export function App() {
 
             <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)] lg:col-span-6">
               <img
-                src="/images/neeloafaru-hiyaa.jpg"
-                alt="H Neeloafaru Hiyaa 4th floor interior architecture designed by Artefact"
+                src="/images/turkish-bath.jpg"
+                alt="Bespoke marble and mosaic interior architecture crafted by Artefact Studio in Malé"
                 width={1100}
                 height={619}
                 loading="lazy"
@@ -416,7 +438,10 @@ export function App() {
       <footer className="bg-[var(--bg)] px-5 py-10 md:px-8">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 text-[length:var(--step-small)] text-[var(--muted)]">
           <p>
-            <strong className="font-bold text-[var(--ink)]">ARTEFACT</strong> · {ARTEFACT_INFO.principal} · Malé, Maldives (Est. 2014)
+            <strong className="font-bold text-[var(--ink)]">ARTEFACT</strong> · {ARTEFACT_INFO.principal} · Malé, Maldives (Est. 2014) ·{' '}
+            <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-[var(--ink)]">
+              Icons by Icons8
+            </a>
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <a
